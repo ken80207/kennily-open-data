@@ -1,0 +1,49 @@
+{
+ "title": "Recommended total sleep per 24 hours, infants and toddlers",
+ "source": "American Academy of Sleep Medicine consensus 2016 (4-24 months); National Sleep Foundation expert panel 2015 (0-3 months)",
+ "source_url": "https://doi.org/10.5664/jcsm.5866",
+ "license": "Facts cited from the publications; cite the original papers (see DATA_LICENSE.md)",
+ "fetched": "2026-11-27",
+ "unit": "hours per 24 hours",
+ "note": "Facts transcribed from the cited publications. Population-level recommendations, not individual medical advice. The AASM statement does not cover infants under 4 months; the 0-3 month band comes from the National Sleep Foundation panel, a different body and method.",
+ "rows": [
+  {
+   "age": "0-3 months",
+   "age_months_min": 0,
+   "age_months_max": 3,
+   "hours_min": 14,
+   "hours_max": 17,
+   "includes_naps": true,
+   "source": "National Sleep Foundation expert panel",
+   "citation": "Hirshkowitz M, et al. National Sleep Foundation's sleep time duration recommendations: methodology and results summary. Sleep Health. 2015;1(1):40-43.",
+   "doi": "10.1016/j.sleh.2014.12.010",
+   "url": "https://doi.org/10.1016/j.sleh.2014.12.010"
+  },
+  {
+   "age": "4-12 months",
+   "age_months_min": 4,
+   "age_months_max": 12,
+   "hours_min": 12,
+   "hours_max": 16,
+   "includes_naps": true,
+   "source": "American Academy of Sleep Medicine consensus, endorsed by the American Academy of Pediatrics",
+   "citation": "Paruthi S, et al. Recommended amount of sleep for pediatric populations: a consensus statement of the American Academy of Sleep Medicine. J Clin Sleep Med. 2016;12(6):785-786.",
+   "doi": "10.5664/jcsm.5866",
+   "url": "https://doi.org/10.5664/jcsm.5866",
+   "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4877308"
+  },
+  {
+   "age": "1-2 years",
+   "age_months_min": 12,
+   "age_months_max": 24,
+   "hours_min": 11,
+   "hours_max": 14,
+   "includes_naps": true,
+   "source": "American Academy of Sleep Medicine consensus, endorsed by the American Academy of Pediatrics",
+   "citation": "Paruthi S, et al. Recommended amount of sleep for pediatric populations: a consensus statement of the American Academy of Sleep Medicine. J Clin Sleep Med. 2016;12(6):785-786.",
+   "doi": "10.5664/jcsm.5866",
+   "url": "https://doi.org/10.5664/jcsm.5866",
+   "open_access_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4877308"
+  }
+ ]
+}

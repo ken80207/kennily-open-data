@@ -1,0 +1,8 @@
+{
+ "title": "kennily-open-data: WHO child growth LMS tables (0-24 months) and infant sleep recommendations",
+ "description": "WHO Child Growth Standards LMS parameters (weight, length and head circumference for age, boys and girls, months 0-24) as JSON, a small table of recommended total sleep per 24 hours for infants and toddlers (AASM 2016, National Sleep Foundation 2015), and two static browser tools. Not medical advice. Maintained by Ken (Kennily), developer of the Deerly baby tracker app.",
+ "creators": [{"name": "Kennily"}],
+ "license": "CC-BY-NC-SA-3.0-IGO",
+ "keywords": ["WHO growth standards", "LMS", "percentile", "z-score", "infant growth", "infant sleep", "open data"],
+ "upload_type": "dataset"
+}

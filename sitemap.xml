@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+ <url><loc>https://ken80207.github.io/kennily-open-data/</loc></url>
+ <url><loc>https://ken80207.github.io/kennily-open-data/tools/growth-percentile/</loc></url>
+ <url><loc>https://ken80207.github.io/kennily-open-data/tools/wake-windows/</loc></url>
+ <url><loc>https://ken80207.github.io/kennily-open-data/README.md</loc></url>
+ <url><loc>https://ken80207.github.io/kennily-open-data/DATA_LICENSE.md</loc></url>
+ <url><loc>https://ken80207.github.io/kennily-open-data/llms.txt</loc></url>
+ <url><loc>https://ken80207.github.io/kennily-open-data/infant-sleep/sleep-duration-by-age.json</loc></url>
+ <url><loc>https://ken80207.github.io/kennily-open-data/who-child-growth/head-circumference-for-age-boys-0-24m.json</loc></url>
+ <url><loc>https://ken80207.github.io/kennily-open-data/who-child-growth/head-circumference-for-age-girls-0-24m.json</loc></url>
+ <url><loc>https://ken80207.github.io/kennily-open-data/who-child-growth/length-for-age-boys-0-24m.json</loc></url>
+ <url><loc>https://ken80207.github.io/kennily-open-data/who-child-growth/length-for-age-girls-0-24m.json</loc></url>
+ <url><loc>https://ken80207.github.io/kennily-open-data/who-child-growth/weight-for-age-boys-0-24m.json</loc></url>
+ <url><loc>https://ken80207.github.io/kennily-open-data/who-child-growth/weight-for-age-girls-0-24m.json</loc></url>
+</urlset>

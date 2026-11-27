@@ -1,0 +1,23 @@
+# kennily-open-data
+
+> Small open datasets (WHO child growth LMS tables 0-24 months, infant sleep recommendations) and static calculators, with sources cited. Not medical advice. Maintained by Ken (Kennily), developer of the Deerly baby tracker app.
+
+## Datasets
+
+- [WHO weight-for-age, boys](https://ken80207.github.io/kennily-open-data/who-child-growth/weight-for-age-boys-0-24m.json): LMS, kg
+- [WHO weight-for-age, girls](https://ken80207.github.io/kennily-open-data/who-child-growth/weight-for-age-girls-0-24m.json): LMS, kg
+- [WHO length-for-age, boys](https://ken80207.github.io/kennily-open-data/who-child-growth/length-for-age-boys-0-24m.json): LMS, cm
+- [WHO length-for-age, girls](https://ken80207.github.io/kennily-open-data/who-child-growth/length-for-age-girls-0-24m.json): LMS, cm
+- [WHO head-circumference-for-age, boys](https://ken80207.github.io/kennily-open-data/who-child-growth/head-circumference-for-age-boys-0-24m.json): LMS, cm
+- [WHO head-circumference-for-age, girls](https://ken80207.github.io/kennily-open-data/who-child-growth/head-circumference-for-age-girls-0-24m.json): LMS, cm
+- [Recommended sleep by age](https://ken80207.github.io/kennily-open-data/infant-sleep/sleep-duration-by-age.json): AASM 2016 and NSF 2015 totals per 24 h
+
+## Tools
+
+- [Growth percentile calculator](https://ken80207.github.io/kennily-open-data/tools/growth-percentile/): WHO z-score and percentile
+- [Wake windows and sleep reference](https://ken80207.github.io/kennily-open-data/tools/wake-windows/): commonly published ranges; no official standard exists
+
+## Docs
+
+- [README](https://ken80207.github.io/kennily-open-data/README.md)
+- [Data license](https://ken80207.github.io/kennily-open-data/DATA_LICENSE.md): WHO data CC BY-NC-SA 3.0 IGO

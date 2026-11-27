@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ken80207.github.io/kennily-open-data/sitemap.xml

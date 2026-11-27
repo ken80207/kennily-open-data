@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baby Growth Percentile Calculator (WHO, 0-24 months)</title>
+<meta name="description" content="Educational WHO Child Growth Standards percentile calculator for weight, length and head circumference, 0-24 months.">
+<style>
+:root{--bg:#fff;--fg:#1c1c1e;--mut:#5b6068;--card:#f4f5f7;--bd:#d0d4da;--ac:#1a5fb4;--warn:#fff3cd;--warnfg:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#15171a;--fg:#e8eaed;--mut:#a0a6ae;--card:#202327;--bd:#3a3f46;--ac:#7db3ff;--warn:#3d3200;--warnfg:#ffe9a0}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:34rem;margin:0 auto;padding:16px}
+.warn{background:var(--warn);color:var(--warnfg);padding:12px 14px;border-radius:8px;font-weight:600}
+.warn span{display:block;font-weight:400;margin-top:4px}
+form{display:grid;gap:12px;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:14px;margin:16px 0}
+label{display:grid;gap:4px;font-size:.9rem;color:var(--mut)}
+select,input,button{font:inherit;padding:10px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg)}
+button{background:var(--ac);color:var(--bg);border:0;font-weight:600;cursor:pointer}
+#out{font-size:1.2rem;min-height:3rem}a{color:var(--ac)}small{color:var(--mut)}
+</style></head><body><main>
+<h1>Baby growth percentile calculator</h1>
+<p class="warn">Not medical advice. This is an educational calculator; ask your pediatrician about your child's growth.
+<span lang="zh-Hant">本工具僅供教育參考，並非醫療建議；寶寶的生長狀況請諮詢小兒科醫師。</span></p>
+<form id="f">
+<label>Sex <select id="sex"><option value="boys">Boy</option><option value="girls">Girl</option></select></label>
+<label>Age in months (0 to 24, decimals allowed) <input id="age" type="number" min="0" max="24" step="any" value="3" required></label>
+<label>Measurement <select id="ind">
+<option value="weight-for-age">Weight (kg)</option><option value="length-for-age">Length (cm)</option><option value="head-circumference-for-age">Head circumference (cm)</option></select></label>
+<label>Value <input id="val" type="number" min="0" step="any" required></label>
+<button>Calculate</button></form>
+<div id="out" aria-live="polite"></div>
+<p><small>Method: WHO LMS, z = ((x/M)<sup>L</sup> - 1) / (L*S) (ln(x/M)/S when L = 0); L, M, S are linearly interpolated between whole months; percentile = normal CDF of z.
+Data: <a href="https://www.who.int/tools/child-growth-standards/standards">WHO Child Growth Standards</a> (CC BY-NC-SA 3.0 IGO), via
+<a href="https://www.cdc.gov/growthcharts/who-data-files.htm">CDC's republished tables</a>. Sources and licence: <a href="../../DATA_LICENSE.md">DATA_LICENSE.md</a>.
+Maintained by Ken (Kennily), developer of the Deerly baby tracker app.</small></p>
+<script>
+const $=id=>document.getElementById(id),cache={};
+const unit={"weight-for-age":"kg","length-for-age":"cm","head-circumference-for-age":"cm"};
+function erf(x){const s=x<0?-1:1;x=Math.abs(x);const t=1/(1+0.3275911*x);
+return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x));}
+const cdf=z=>0.5*(1+erf(z/Math.SQRT2));
+function lms(rows,a){const i=Math.min(Math.floor(a),23),w=a-i,p=rows[i],q=rows[i+1],l=k=>p[k]+(q[k]-p[k])*w;return{L:l("L"),M:l("M"),S:l("S")};}
+function zscore(x,{L,M,S}){return L===0?Math.log(x/M)/S:(Math.pow(x/M,L)-1)/(L*S);}
+async function load(ind,sex){const k=ind+"-"+sex;
+if(!cache[k]){const r=await fetch("../../who-child-growth/"+ind+"-"+sex+"-0-24m.json");if(!r.ok)throw new Error("HTTP "+r.status);cache[k]=await r.json();}return cache[k];}
+$("f").onsubmit=async e=>{e.preventDefault();const o=$("out");
+const a=parseFloat($("age").value),x=parseFloat($("val").value),ind=$("ind").value;
+if(!(a>=0&&a<=24)||!(x>0)){o.textContent="Enter an age from 0 to 24 months and a positive value.";return;}
+try{const d=await load(ind,$("sex").value),z=zscore(x,lms(d.rows,a));
+o.innerHTML="z-score: <b>"+z.toFixed(1)+"</b><br>Percentile: <b>"+(cdf(z)*100).toFixed(1)+"</b> (WHO, "+x+" "+unit[ind]+" at "+a+" months)";}
+catch(err){o.textContent="Could not load WHO data ("+err.message+"). Serve over http(s); fetch is blocked on file://.";}};
+</script></main></body></html>
